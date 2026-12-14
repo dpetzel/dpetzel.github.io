@@ -38,6 +38,15 @@ def api(path):
         raise
 
 
+def exists(url):
+    req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "boardviews-index"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200
+    except urllib.error.URLError:
+        return False
+
+
 def boardview_toml(repo):
     f = api(f"/repos/{repo['full_name']}/contents/boardview.toml?ref={repo['default_branch']}")
     if not f:
@@ -71,6 +80,8 @@ def entry(repo):
         "boards": [b for b in boards if b],
         "blurb": blurb,
         "updated": repo["pushed_at"][:10],
+        # line drawing written by kicad-boardview's site build (older builds have none)
+        "thumb": url + "preview.svg" if pages and exists(url + "preview.svg") else None,
     }
 
 
@@ -79,8 +90,11 @@ def card(e):
     boards = ""
     if e["boards"]:
         boards = f'\n          <p class="boards">{" · ".join(esc(b) for b in e["boards"])}</p>'
+    thumb = ""
+    if e["thumb"]:
+        thumb = f'\n          <img class="thumb" src="{esc(e["thumb"])}" alt="" loading="lazy">'
     return f"""      <li>
-        <a class="card" href="{esc(e['url'])}">
+        <a class="card{' has-thumb' if thumb else ''}" href="{esc(e['url'])}">{thumb}
           <div class="card-title">
             {esc(e['title'])}
             <span class="host">{esc(e['path'])}</span>

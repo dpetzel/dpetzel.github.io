@@ -150,3 +150,22 @@ h2 {
   font-size: 0.8rem;
   opacity: 0.8;
 }
+.card.has-thumb {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  column-gap: 1.1rem;
+}
+.card.has-thumb > * { grid-column: 2; }
+.card .thumb {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  align-self: start;
+}
+@media (max-width: 30rem) {
+  .card.has-thumb { grid-template-columns: 1fr; }
+  .card.has-thumb > *, .card .thumb { grid-column: 1; grid-row: auto; }
+  .card .thumb { margin-bottom: 0.75rem; max-height: 10rem; }
+}
