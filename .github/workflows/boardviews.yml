@@ -1,0 +1,42 @@
+# Rebuilds boardviews/index.html from the public dpetzel repos tagged with the "boardview" topic, and commits it
+# when it changed. The push publishes it (Pages deploys from main). To add a board: tag its repo "boardview",
+# then run this workflow (or wait for the daily run).
+name: boardviews index
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/build_boardviews.py
+      - .github/workflows/boardviews.yml
+
+concurrency:
+  group: boardviews-index
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the index
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/build_boardviews.py
+      - name: Commit if changed
+        run: |
+          git add boardviews/index.html
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update boardviews index"
+          git push
