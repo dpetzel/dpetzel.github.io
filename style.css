@@ -139,3 +139,14 @@ h2 {
 .prose p, .prose li { color: var(--text); }
 .prose ul { padding-left: 1.25rem; }
 .prose li { margin-bottom: 0.4rem; }
+
+/* Boardviews index (boardviews/index.html, generated) */
+.cards + h2 { margin-top: 2.5rem; }
+.card .boards {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+.card .meta {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
