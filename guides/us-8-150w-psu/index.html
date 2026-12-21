@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Replace the power supply in a UniFi US-8-150W · dpetzel.info</title>
-  <meta name="description" content="Fit a Mean Well LOP-300-54 in a Ubiquiti UniFi US-8-150W with a dead or missing power supply: parts list, printed mount and wiring.">
+  <title>Replace the power supply in a UniFi US-8-150W or EdgeSwitch ES-8-150W · dpetzel.info</title>
+  <meta name="description" content="Fit a Mean Well LOP-300-54 in a Ubiquiti UniFi US-8-150W or EdgeSwitch ES-8-150W with a dead or missing power supply: parts list, printed mount and wiring.">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXBTQPK4L0"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -31,16 +31,19 @@
 
   <main class="wrap prose guide">
 <p class="meta back"><a href="/guides/">Guides</a></p>
-<h1>Replace the power supply in a UniFi US-8-150W</h1>
+<h1>Replace the power supply in a UniFi US-8-150W or EdgeSwitch ES-8-150W</h1>
 <p class="meta">Using a Mean Well LOP-300-54 and a 3D-printed mount</p>
-<p>For a US-8-150W whose internal power supply is dead or missing. The new supply screws to the standoffs already in the case, with no drilling.</p>
+<p>For a US-8-150W or ES-8-150W whose internal power supply is dead or missing. The new supply screws to the standoffs already in the case, with no drilling.</p>
 <a href="images/installed.jpg"><img src="images/installed.jpg" width="1600" height="641" alt="The power supply on its printed frame inside the switch" loading="lazy"></a>
 <div class="warning">
 <p><strong>Mains voltage.</strong> This repair involves 120/240 V AC wiring inside a metal case. If you are not comfortable with that, do not attempt it. The old supply's primary capacitors can hold a charge after it is unplugged, even if it is dead.</p>
 </div>
+<div class="note">
+<p><strong>ES-8-150W:</strong> the same LOP-300-54 and printed frame work in this model too. I have one running with its original inlet and cables. The photos here are of a US-8-150W.</p>
+</div>
 <h2>Why this conversion</h2>
 <p>I could not find a drop-in replacement. The only original supply (GP-K540-280) I found was a used one at about $187 shipped, more than a working used switch usually sells for. So I looked for a standard supply that matches the original's 54 V, fits under the lid and needs no fan.</p>
-<p>The LOP-300-54 does all three: 54 V, 25.4 mm tall, and rated for 180 W without a fan, at up to 40°C ambient on 115 V. Above that it derates. The original is labeled 54 V, 2.8 A, about 150 W. What it lacked was a way to mount it, so I designed one. This conversion is now running in my own switch and powering PoE devices.</p>
+<p>The LOP-300-54 does all three: 54 V, 25.4 mm tall, and rated for 180 W without a fan, at up to 40°C ambient on 115 V. Above that it derates. The original is labeled 54 V, 2.8 A, about 150 W. What it lacked was a way to mount it, so I designed one. This conversion is now running in both models, and powering PoE devices from the US-8-150W.</p>
 <p>What I passed on:</p>
 <ul>
 <li><strong>Mean Well EPP-150-48:</strong> the usual swap, with printed brackets already available. It tops out at 50.4 V, is rated for only 100 W without a fan, and is 3.6 mm taller. One person who fitted it had to cut the case's sliding pins.</li>
@@ -80,27 +83,20 @@
 <td></td>
 </tr>
 <tr><td>3</td>
-<td>JST VHR-6N, 6-pin housing for CN2, replaces the supply-end plug on the original DC cable</td>
-<td>1</td>
-<td>2</td>
-<td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/jst-sales-america-inc/VHR-6N/608628">455-1187-ND</a></td>
-<td><a target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0HK7RLW5S">generic 6-pin kit, includes contacts</a></td>
-</tr>
-<tr><td>4</td>
 <td>Keystone 29311, M3 x 6 mm steel pan head</td>
 <td>6</td>
 <td>10</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/keystone-electronics/29311/36-29311-ND/1532208">36-29311-ND</a></td>
 <td></td>
 </tr>
-<tr><td>5</td>
+<tr><td>4</td>
 <td>B&amp;F MPMS 003 0008 PH, M3 x 8 mm steel pan head</td>
 <td>1</td>
 <td>5</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/b-f-fastener-supply/MPMS-003-0008-PH/274954">H743-ND</a></td>
 <td></td>
 </tr>
-<tr><td>6</td>
+<tr><td>5</td>
 <td>Printed frame, ABS: <a target="_blank" rel="noopener" href="https://makerworld.com/en/models/3861993-unifi-us-8-150w-psu-mount-for-mean-well-lop-300-54">model and print settings on MakerWorld</a></td>
 <td>1</td>
 <td>1</td>
@@ -109,8 +105,8 @@
 </tr>
 </tbody>
 </table></div>
-<p>The contacts from the original cables move into items 2 and 3.</p>
-<p><strong>Tools:</strong> multimeter, slotted (item 4) and Phillips (item 5) screwdrivers, and a fine pick to release the contacts.</p>
+<p>The contacts from the original AC cable move into item 2.</p>
+<p><strong>Tools:</strong> multimeter, slotted (item 3) and Phillips (item 4) screwdrivers, and a fine pick to release the contacts.</p>
 <h2>Mount the power supply</h2>
 <a href="images/frame.jpg"><img src="images/frame.jpg" width="1400" height="1050" alt="Render of the printed frame with its seven screws" loading="lazy"></a>
 <ol>
@@ -124,23 +120,19 @@
 <p>My install, before the DC cable went in. The numbers match the steps above. The front-left power supply screw (4) is partly hidden under the sleeved fuse. <strong>Do not copy the AC wiring in this photo.</strong> I used the red wire and open fork terminal I had on hand to prove the concept while I wait for the proper components to show up. Use black, white and green wire, and a closed ring on the ground post.</p>
 <h2>Connect the original cables</h2>
 <p>No inlet or cables, or yours are damaged? Do the <a href="#ac-inlet">AC Inlet Replacement</a> or <a href="#dc-cable">DC Output Cable Replacement</a> here instead.</p>
-<p>Move the supply-end contacts from the original plugs into the new housings. CN2 pins 1 to 3 are all + and pins 4 to 6 are all -. J1 takes two of each, so pins 3 and 4 stay empty.</p>
+<p><strong>DC cable:</strong> reuse it unchanged. It plugs straight into CN2.</p>
+<p><strong>AC cable:</strong> the original supply-end plug has 6 positions and does not fit CN1. Move its black and white contacts into the 3-pin housing (item 2):</p>
 <div class="scroll"><table>
 <thead>
-<tr><th>Housing</th><th>Pin</th><th>Wire</th></tr>
+<tr><th>CN1 pin</th><th>Wire</th></tr>
 </thead>
 <tbody>
-<tr><td>3-pin (item 2), for CN1</td><td>1, switch-board end</td><td>Black, L</td></tr>
-<tr><td></td><td>2</td><td>Empty</td></tr>
-<tr><td></td><td>3, rear-wall end</td><td>White, N</td></tr>
-<tr><td>6-pin (item 3), for CN2</td><td>1 and 2, rear-wall end</td><td>Red, +</td></tr>
-<tr><td></td><td>3 and 4</td><td>Empty</td></tr>
-<tr><td></td><td>5 and 6, switch-board end</td><td>Black, -</td></tr>
+<tr><td>1, switch-board end</td><td>Black, L</td></tr>
+<tr><td>2</td><td>Empty</td></tr>
+<tr><td>3, rear-wall end</td><td>White, N</td></tr>
 </tbody>
 </table></div>
-<div class="note">
-<p><strong>Not tested by me:</strong> my switch came without its cables. Another repairer moved the original contacts into new housings for a Mean Well EPP-150-48, which uses the same type of connectors. If a contact does not lock in, or a cable is too short, make a new one.</p>
-</div>
+<p>I did this on the ES-8-150W. My US-8-150W came without its cables, but another repairer moved the AC contacts the same way on one.</p>
 <h2 id="check">Check the wiring</h2>
 <p>With the CN1 plug off the supply, and the AC power cord in the inlet but <strong>not in the wall</strong>, measure resistance from the prongs:</p>
 <div class="scroll"><table>
@@ -192,42 +184,42 @@
 </tr>
 </thead>
 <tbody>
-<tr><td>7</td>
+<tr><td>6</td>
 <td>Schurter 4300.0704, C14 snap-in inlet</td>
 <td>1</td>
 <td>1</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/schurter-inc/4300-0704/2645502">486-2104-ND</a></td>
 <td></td>
 </tr>
-<tr><td>8</td>
+<tr><td>7</td>
 <td>Qualtek 212099-01, C13 power cord, 3 x 18 AWG</td>
 <td>1</td>
 <td>1</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/qualtek/212099-01/5639883">212099-01</a></td>
 <td></td>
 </tr>
-<tr><td>9</td>
+<tr><td>8</td>
 <td>Panduit DNF18-187FIB-3K, insulated female spade, 4.8 x 0.8 mm (.187 x .032"), 22-18 AWG</td>
 <td>3</td>
 <td>6</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/panduit-corp/DNF18-187FIB-3K/298-11422-1-ND/6560968">298-DNF18-187FIB-3KCT-ND</a></td>
 <td><a target="_blank" rel="noopener" href="https://www.amazon.com/dp/B00CTUKHT8">NSI IF22-187-3N</a></td>
 </tr>
-<tr><td>10</td>
+<tr><td>9</td>
 <td>Molex 0190730042, insulated ring terminal, 22-18 AWG, #8 (M4) hole</td>
 <td>1</td>
 <td>3</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/molex/19073-0042/WM19142-ND/1952757">23-0190730042-ND</a></td>
 <td><a target="_blank" rel="noopener" href="https://www.amazon.com/dp/B09QKMT7DM">HKS #8, heat shrink</a></td>
 </tr>
-<tr><td>11</td>
-<td>JST SVH-21T-P1.1, crimp contact for items 2 and 3</td>
+<tr><td>10</td>
+<td>JST SVH-21T-P1.1, crimp contact for items 2 and 12</td>
 <td>2</td>
 <td>5</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/product-detail/en/jst-sales-america-inc/SVH-21T-P1-1/455-1133-1-ND/527367">455-1133-1-ND</a></td>
 <td></td>
 </tr>
-<tr><td>12</td>
+<tr><td>11</td>
 <td>BNTECHGO silicone wire kit, 18 AWG stranded, 600 V: red, black, white, green, blue</td>
 <td>about 2 ft each of black, white and green</td>
 <td>1 kit (5 ft per color)</td>
@@ -236,8 +228,8 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>Extra tools:</strong> wire stripper, open-barrel crimper for item 11, insulated-terminal crimper for items 9 and 10.</p>
-<p>The inlet snaps into the rear panel from outside, single pin at the bottom. Spades (item 9) go on its tabs, the ring (item 10) on the ground post, and the contacts (item 11) in the 3-pin housing (item 2).</p>
+<p><strong>Extra tools:</strong> wire stripper, open-barrel crimper for item 10, insulated-terminal crimper for items 8 and 9.</p>
+<p>The inlet snaps into the rear panel from outside, single pin at the bottom. Spades (item 8) go on its tabs, the ring (item 9) on the ground post, and the contacts (item 10) in the 3-pin housing (item 2).</p>
 <a href="images/ac-wiring.jpg"><img src="images/ac-wiring.jpg" width="1400" height="1250" alt="AC wiring from the inlet tabs to the power supply and the chassis ground post" loading="lazy"></a>
 <p>Tabs as seen from <strong>inside</strong> the case:</p>
 <div class="scroll"><table>
@@ -290,19 +282,26 @@
 </tr>
 </thead>
 <tbody>
-<tr><td>11</td>
-<td>JST SVH-21T-P1.1, crimp contact for items 2 and 3</td>
+<tr><td>10</td>
+<td>JST SVH-21T-P1.1, crimp contact for items 2 and 12</td>
 <td>4</td>
 <td>8</td>
 <td><a target="_blank" rel="noopener" href="https://www.digikey.com/product-detail/en/jst-sales-america-inc/SVH-21T-P1-1/455-1133-1-ND/527367">455-1133-1-ND</a></td>
 <td></td>
 </tr>
-<tr><td>12</td>
+<tr><td>11</td>
 <td>BNTECHGO silicone wire kit, 18 AWG stranded, 600 V: red, black, white, green, blue</td>
 <td>about 2 ft each of red and black</td>
 <td>1 kit (5 ft per color)</td>
 <td></td>
 <td><a target="_blank" rel="noopener" href="https://www.amazon.com/dp/B09X46BP2K">BNTECHGO kit</a></td>
+</tr>
+<tr><td>12</td>
+<td>JST VHR-6N, 6-pin housing for CN2</td>
+<td>1</td>
+<td>2</td>
+<td><a target="_blank" rel="noopener" href="https://www.digikey.com/en/products/detail/jst-sales-america-inc/VHR-6N/608628">455-1187-ND</a></td>
+<td><a target="_blank" rel="noopener" href="https://www.amazon.com/dp/B0HK7RLW5S">generic 6-pin kit, includes contacts</a></td>
 </tr>
 <tr><td>13</td>
 <td>Molex 39-01-2040, 2x2 housing for J1</td>
@@ -321,7 +320,7 @@
 </tbody>
 </table></div>
 <p><strong>Extra tools:</strong> wire stripper and open-barrel crimper.</p>
-<p>Two red and two black wires. Item 11 goes on the supply end, in the 6-pin housing (item 3). Item 14 goes on the J1 end, in the 2x2 housing (item 13). The two contacts are not interchangeable.</p>
+<p>Two red and two black wires. Item 10 goes on the supply end, in the 6-pin housing (item 12). Item 14 goes on the J1 end, in the 2x2 housing (item 13). The two contacts are not interchangeable. CN2 pins 1 to 3 are all + and pins 4 to 6 are all -. J1 takes two of each, so pins 3 and 4 stay empty.</p>
 <a href="images/dc-lead.jpg"><img src="images/dc-lead.jpg" width="1400" height="1089" alt="DC cable from power supply CN2 to switch board J1" loading="lazy"></a>
 <div class="scroll"><table>
 <thead>
