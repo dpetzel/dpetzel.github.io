@@ -142,7 +142,13 @@ PAGE = """<!DOCTYPE html>
       <h1>Boardviews</h1>
       <p class="meta">Reverse-engineered boards, rebuilt in KiCad: part placement, part identification and traced
         nets. Each one opens in an interactive viewer in the browser and has an OpenBoardView <code>.brd</code> to
-        download. The KiCad projects are on GitHub, and corrections are welcome.</p>
+        download. The KiCad projects are on GitHub, and each viewer has a GitHub link in its toolbar.</p>
+      <h3>How the data is collected</h3>
+      <p>These boards grow as I need them. When a device is on my bench and I have to probe or debug a specific area,
+        I identify and place the parts there from photos and meter readings, and add them to the project. Nothing
+        here is meant to be finished: some boards are mostly complete, others only have the section I needed. Parts
+        and nets that are missing, unidentified or wrong are expected, so check against your own board.</p>
+      <p>Corrections and additions are welcome. Open an issue or a pull request on the board's GitHub repo.</p>
     </div>
 {sections}
   </main>
