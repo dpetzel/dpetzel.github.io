@@ -112,6 +112,7 @@ PAGE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Boardviews · dpetzel.info</title>
   <meta name="description" content="Interactive boardviews of reverse-engineered PCBs, built from KiCad.">
+  <script src="/analytics-consent.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXBTQPK4L0"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -148,13 +149,15 @@ PAGE = """<!DOCTYPE html>
         I identify and place the parts there from photos and meter readings, and add them to the project. Nothing
         here is meant to be finished: some boards are mostly complete, others only have the section I needed. Parts
         and nets that are missing, unidentified or wrong are expected, so check against your own board.</p>
+      <p>These are unofficial: not made, endorsed or checked by the manufacturers. Use them at your own risk. They are
+        provided "as is" with no warranty of any kind.</p>
       <p>Corrections and additions are welcome. Open an issue or a pull request on the board's GitHub repo.</p>
     </div>
 {sections}
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">dpetzel.info · <a href="/privacy.html">Privacy</a></div>
+    <div class="wrap">dpetzel.info · <a href="/privacy.html">Privacy</a> · Raspberry Pi is a trademark of Raspberry Pi Ltd</div>
   </footer>
 </body>
 </html>
